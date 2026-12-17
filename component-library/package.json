@@ -1,0 +1,26 @@
+{
+  "name": "seal-and-nova-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable, framework-free component library and page templates in the TenderNova 'Seal & Nova' theme",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./components.css": "./src/styles/components.css",
+    "./browser.js": "./src/browser.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test --test-reporter=spec \"tests/unit/*.test.js\"",
+    "test:browser": "npm run build && playwright test",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

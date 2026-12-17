@@ -1,0 +1,16 @@
+﻿{
+  "name": "tendernova-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end browser tests for the TenderNova portal (Playwright + Microsoft Edge)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:responsive": "playwright test --project=responsive",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

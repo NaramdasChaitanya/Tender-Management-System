@@ -1,0 +1,62 @@
+/* Seal & Nova design tokens.
+   Override any variable on :root (or on a wrapper element) to re-theme every component. */
+:root {
+  /* brand: deep teal — trust, integrity */
+  --nv-brand-950: #04211f;
+  --nv-brand-900: #062e2c;
+  --nv-brand-800: #0a403d;
+  --nv-brand-700: #0d5753;
+  --nv-brand-600: #0f766e;
+  --nv-brand-500: #14918a;
+  --nv-brand-400: #2db3a9;
+  --nv-brand-200: #a6e3dc;
+  --nv-brand-100: #d5f1ed;
+  --nv-brand-50: #effaf8;
+
+  /* accent: gold — achievement, the award */
+  --nv-accent-700: #8f6208;
+  --nv-accent-600: #b27a0c;
+  --nv-accent-500: #e0a020;
+  --nv-accent-400: #f2bf4e;
+  --nv-accent-100: #fdf1d6;
+
+  /* neutrals */
+  --nv-ink: #122423;
+  --nv-ink-2: #2f4442;
+  --nv-muted: #5f7472;
+  --nv-line: #dfe8e6;
+  --nv-line-2: #edf2f1;
+  --nv-bg: #f3f6f5;
+  --nv-surface: #ffffff;
+
+  /* feedback */
+  --nv-success: #15803d;  --nv-success-bg: #eaf7ee;
+  --nv-danger: #b42318;   --nv-danger-bg: #fdeceb;
+  --nv-warning: #b5400a;  --nv-warning-bg: #fff1e7;
+  --nv-info: #1d5f9e;     --nv-info-bg: #eaf2fb;
+
+  /* shape and depth */
+  --nv-radius: 14px;
+  --nv-radius-sm: 10px;
+  --nv-shadow-sm: 0 1px 2px rgba(6, 46, 44, .05);
+  --nv-shadow: 0 1px 2px rgba(6, 46, 44, .05), 0 8px 24px -12px rgba(6, 46, 44, .18);
+  --nv-focus: 0 0 0 3px rgba(45, 179, 169, .22);
+
+  /* type */
+  --nv-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --nv-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --nv-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* spacing scale */
+  --nv-space-1: 4px;
+  --nv-space-2: 8px;
+  --nv-space-3: 12px;
+  --nv-space-4: 16px;
+  --nv-space-5: 20px;
+  --nv-space-6: 28px;
+
+  /* layout */
+  --nv-sidebar-width: 252px;
+  --nv-content-max: 1280px;
+  --nv-bp-tablet: 900px; /* documented breakpoint; media queries use the literal value */
+}

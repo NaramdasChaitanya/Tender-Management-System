@@ -1,0 +1,44 @@
+# local toolchain (Maven / Git / Tomcat downloaded by scripts)
+/tools/
+
+# reference extract of the original submission
+/legacy/
+
+# original archive
+*.zip
+
+# build output
+target/
+**/target/
+*.war
+
+# tomcat runtime
+/tools/tomcat/
+logs/
+work/
+temp/
+
+# database dumps produced locally
+*.dump
+/db-init.log
+
+# Node / Playwright (e2e and component-library)
+node_modules/
+test-results/
+playwright-report/
+/component-library/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+Thumbs.db
+.DS_Store
+
+# local secrets
+*.local.properties
