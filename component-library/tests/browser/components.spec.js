@@ -119,6 +119,7 @@ test.describe('Behaviour and accessibility', () => {
       for (const [name, vp] of Object.entries(VIEWPORTS)) {
         await page.setViewportSize(vp);
         await page.goto(url(p));
+        await expect(page.locator('h1')).toBeVisible();
         await page.screenshot({ path: info.outputPath(`${name}-${p.replace('.html', '')}.png`), fullPage: true });
       }
     }

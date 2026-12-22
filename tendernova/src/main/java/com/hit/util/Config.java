@@ -7,15 +7,28 @@ public final class Config {
     private static final Properties PROPS = new Properties();
 
     static {
-        try (InputStream in = Config.class.getClassLoader().getResourceAsStream("db.properties")) {
-            if (in == null) throw new IllegalStateException("db.properties not found on classpath");
+        loadRequired("db.properties");
+        loadOptional("db.local.properties");
+    }
+
+    private Config() { }
+
+    private static void loadRequired(String name) {
+        try (InputStream in = Config.class.getClassLoader().getResourceAsStream(name)) {
+            if (in == null) throw new IllegalStateException(name + " not found on classpath");
             PROPS.load(in);
         } catch (Exception e) {
             throw new ExceptionInInitializerError(e);
         }
     }
 
-    private Config() { }
+    private static void loadOptional(String name) {
+        try (InputStream in = Config.class.getClassLoader().getResourceAsStream(name)) {
+            if (in != null) PROPS.load(in);
+        } catch (Exception e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
 
     public static String get(String key) { return PROPS.getProperty(key); }
 
