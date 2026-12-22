@@ -1,4 +1,4 @@
-<p align="center"><img src="tendernova/src/main/webapp/assets/logo.svg" alt="TenderNova" width="300"></p>
+<p align="center"><img src="docs/diagrams/logo.svg" alt="TenderNova" width="300"></p>
 
 # TenderNova Procurement Portal — Bidding and Award
 
@@ -7,9 +7,10 @@ publish tenders and award contracts, evaluators score and compare bids, and a sc
 tenders the moment their deadline passes. Bids stay **sealed** until the tender closes, and every
 privileged action lands in an audit trail.
 
-This repository contains the implementation of **TenderNova**, a layered, test-covered Java
-Servlet/JSP application in [`tendernova/`](tendernova), together with the reusable UI component
-library in [`component-library/`](component-library) and Playwright browser tests in [`e2e/`](e2e).
+This project extends the original Java Servlet/JSP **Tender Management System** submission (kept intact
+at the repository root as the baseline) into a layered, test-covered application in
+[`tendernova/`](tendernova). The analysis of the legacy code and the gaps it left is documented in
+[docs/legacy-analysis.md](docs/legacy-analysis.md).
 
 > **Course project** — UEL Tender Management System · submission **20 December 2026**.
 >
@@ -19,6 +20,7 @@ library in [`component-library/`](component-library) and Playwright browser test
 > | Akhiranandh Reddy Peddi | 4098703 | Scrum Master |
 > | Vishnuvardhan Thigulla | 4092939 | Metrics & Code Reviewer |
 >
+> Who did what, the challenges each member faced and the commit log: [CONTRIBUTION_LOG.md](CONTRIBUTION_LOG.md).
 
 ---
 
@@ -54,6 +56,24 @@ including the two actors the original diagram left out (Evaluator and Scheduler)
 | — | Validate bid eligibility (shared `«include»`) | ✅ |
 | — | Authenticate request (shared `«include»`) | ✅ |
 
+Full traceability from use case to code and tests: [docs/traceability.md](docs/traceability.md).
+
+---
+
+## Screenshots and diagrams
+
+| Use case diagram | Class diagram |
+|---|---|
+| ![Use cases](docs/diagrams/use-case.png) | ![Classes](docs/diagrams/class-diagram.png) |
+
+| ER diagram | Layered architecture |
+|---|---|
+| ![ER](docs/diagrams/er-diagram.png) | ![Architecture](docs/diagrams/architecture.png) |
+
+Sequence diagrams: [submit a sealed bid](docs/diagrams/sequence-submit-bid.png) ·
+[close at deadline](docs/diagrams/sequence-close-deadline.png) ·
+[evaluate and award](docs/diagrams/sequence-evaluate-award.png).
+
 ---
 
 ## Visual identity
@@ -67,6 +87,12 @@ The **"Seal & Nova"** theme: deep teal for trust and integrity, gold for the awa
 | Brand 400 | `#2db3a9` | Focus rings, highlights |
 | Gold 500 | `#e0a020` | Logo star, active navigation, award actions |
 | Gold 400 | `#f2bf4e` | "Nova" wordmark on dark backgrounds |
+
+| Sign in | Administrator dashboard |
+|---|---|
+| ![Sign in](docs/screenshots/login.png) | ![Admin](docs/screenshots/admin-dashboard.png) |
+| **Supplier dashboard** | **Evaluator comparison** |
+| ![Supplier](docs/screenshots/supplier-dashboard.png) | ![Evaluator](docs/screenshots/evaluator-compare.png) |
 
 The logo is a hexagonal **seal** (the sealed bid) holding a four-point **nova** star (the award).
 Files: `tendernova/src/main/webapp/assets/logo.svg` (light backgrounds), `logo-light.svg` (dark backgrounds),
@@ -84,7 +110,7 @@ Files: `tendernova/src/main/webapp/assets/logo.svg` (light backgrounds), `logo-l
 | Build | Maven, WAR packaging | `tendernova/target/tendernova.war` |
 | Database | MySQL 8 / MariaDB 10.4 | schema in [`tendernova/db/schema.sql`](tendernova/db/schema.sql) |
 | Persistence | Plain JDBC with a small helper (`com.hit.util.Db`) | one connection per operation, prepared statements only |
-| Security | PBKDF2-HMAC-SHA256 passwords, CSRF tokens, role filter, sealed bids | server-side controls in `tendernova/` |
+| Security | PBKDF2-HMAC-SHA256 passwords, CSRF tokens, role filter, sealed bids | see [docs/security.md](docs/security.md) |
 | Scheduling | `ScheduledExecutorService` + `deadline_jobs` table | survives restarts because due jobs are persisted |
 | Tests | JUnit 5 | 11 unit tests + a 55-check HTTP smoke suite |
 
@@ -126,7 +152,7 @@ copy tendernova\target\tendernova.war %CATALINA_HOME%\webapps\tendernova.war
 On first start the application seeds demo accounts and a realistic tender portfolio
 (published, closed, under evaluation, awarded and draft tenders). Seeding is idempotent.
 
-Connection settings live in [`tendernova/src/main/resources/db.properties`](tendernova/src/main/resources/db.properties).
+Connection settings live in [`tendernova/src/main/resources/db.properties`](tendernova/src/main/resources/db.properties); the database password goes in `db.local.properties`, which Git ignores.
 Uploads default to `%TEMP%\tendernova-uploads` and can be redirected with `app.uploadDir`.
 
 ### Demo accounts
@@ -149,7 +175,7 @@ Uploads default to `%TEMP%\tendernova-uploads` and can be redirected with `app.u
 ```
 /
 ├── README.md                  ← this file
-├── tendernova/                ← the TenderNova web application
+├── tendernova/                ← the new application
 │   ├── pom.xml
 │   ├── db/schema.sql
 │   └── src/
@@ -157,10 +183,13 @@ Uploads default to `%TEMP%\tendernova-uploads` and can be redirected with `app.u
 │       ├── main/resources/db.properties
 │       ├── main/webapp/{WEB-INF/views,assets}
 │       └── test/java/com/hit/{service,util}
-├── component-library/         ← reusable "Seal & Nova" UI components and page templates
-├── e2e/                       ← Playwright end-to-end browser tests
-└── scripts/                   ← build, deploy, run and smoke-test helpers
+├── docs/                      ← documentation pack + PlantUML sources and rendered PNGs
+├── scripts/                   ← build, deploy and smoke-test helpers
+└── legacy baseline files      ← original Servlet/JSP submission, preserved unchanged
 ```
+
+The original submission is preserved at the repository root so the evolution is reviewable.
+No legacy file was deleted or rewritten in place.
 
 ---
 
@@ -171,10 +200,29 @@ A bid stores `sealed_amount`, `is_sealed` and a SHA-256 `submission_hash` over
 administrator views render `SEALED` until the tender closes. The scheduler flips `is_sealed = 0` at the
 deadline immediately after setting the tender status to CLOSED, then runs eligibility validation. Every
 revision writes a `bid_revisions` row (amount, hash, author, time), so the audit trail survives edits.
+See [docs/architecture.md](docs/architecture.md#sealed-bids).
+
+---
+
+## Documentation pack
+
+| Document | Contents |
+|---|---|
+| [docs/README.md](docs/README.md) | Index and reading order |
+| [docs/legacy-analysis.md](docs/legacy-analysis.md) | What the original app did, its defects, gap analysis |
+| [docs/requirements.md](docs/requirements.md) | Actors, functional and non-functional requirements |
+| [docs/use-cases.md](docs/use-cases.md) | Fully dressed use-case descriptions |
+| [docs/traceability.md](docs/traceability.md) | Use case → controller → service → table → test |
+| [docs/domain-model.md](docs/domain-model.md) | Class responsibilities and invariants |
+| [docs/architecture.md](docs/architecture.md) | Layers, request lifecycle, sealed bids, scheduler |
+| [docs/security.md](docs/security.md) | Threat model and controls |
+| [docs/testing.md](docs/testing.md) | Unit tests, smoke suite, results |
+| [docs/deployment.md](docs/deployment.md) | Local install, configuration, troubleshooting |
+| [docs/team-workflow.md](docs/team-workflow.md) | Roles, branches, commit conventions |
 
 ---
 
 ## Status
 
 The application builds (`mvn package`), passes its unit tests, deploys on Tomcat 9 and the full HTTP
-smoke suite passes against seeded data.
+smoke suite passes against seeded data. See [docs/testing.md](docs/testing.md) for the latest run.
