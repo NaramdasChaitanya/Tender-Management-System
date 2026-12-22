@@ -2,11 +2,13 @@
 const { expect } = require('@playwright/test');
 
 /** Seeded demo accounts (mock data created by DataSeeder). */
+const cred = (name, fallback) => process.env[name] || fallback;
+
 const ACCOUNTS = {
-  admin: { email: 'admin@tendernova.test', password: 'Admin@123', home: /\/admin\/$/, desk: 'Administration' },
-  evaluator: { email: 'evaluator1@tendernova.test', password: 'Eval@123', home: /\/evaluator\/$/, desk: 'Evaluation desk' },
-  supplier: { email: 'acme@supplier.test', password: 'Supplier@123', home: /\/supplier\/$/, desk: 'Supplier portal' },
-  scheduler: { email: 'scheduler@tendernova.test', password: 'Sched@123', home: /\/scheduler\/$/, desk: 'Deadline service' },
+  admin: { email: 'admin@tendernova.test', password: cred('E2E_ADMIN_PASSWORD', 'Admin@123'), home: /\/admin\/$/, desk: 'Administration' },
+  evaluator: { email: 'evaluator1@tendernova.test', password: cred('E2E_EVALUATOR_PASSWORD', 'Eval@123'), home: /\/evaluator\/$/, desk: 'Evaluation desk' },
+  supplier: { email: 'acme@supplier.test', password: cred('E2E_SUPPLIER_PASSWORD', 'Supplier@123'), home: /\/supplier\/$/, desk: 'Supplier portal' },
+  scheduler: { email: 'scheduler@tendernova.test', password: cred('E2E_SCHEDULER_PASSWORD', 'Sched@123'), home: /\/scheduler\/$/, desk: 'Deadline service' },
 };
 
 async function loginAs(page, email, password) {

@@ -12,7 +12,7 @@
 </c:if>
 <form method="post" action="${fn:escapeXml(ctx)}/auth/login" id="login-form">
   <input type="hidden" name="_csrf" value="${fn:escapeXml(sessionScope.csrf)}">
-  <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required autofocus autocomplete="username" placeholder="you@company.test"></div>
+  <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="username" placeholder="you@company.test"></div>
   <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="current-password"></div>
   <button class="btn" type="submit" style="width:100%;padding:11px 16px">Sign in</button>
 </form>
